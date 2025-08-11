@@ -22,10 +22,10 @@ function HeroSection() {
                 <a href="#ebooks" className="nav-link">Ebook</a>
               </li>
               <li className="nav-item">
-                <a href="#pack" className="nav-link">Pack</a>
+                <a href="#carrossel" className="nav-link">Pack</a>
               </li>
               <li className="nav-item">
-                <a href="#desafio" className="nav-link">Desafio</a>
+                <a href="#compra" className="nav-link">Desafio</a>
               </li>
             </ul>
           </nav>
