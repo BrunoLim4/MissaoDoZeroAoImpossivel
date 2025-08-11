@@ -1,0 +1,235 @@
+/* Importa a fonte Montserrat para consistência */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+
+/* ====================================
+   ESTILO PADRÃO (DESKTOP)
+   ==================================== */
+
+.carousel-section {
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+  overflow: hidden; /* Evita que o carrossel cause overflow horizontal */
+  margin-top: 100px;
+}
+
+.carousel-header {
+  margin-bottom: 50px;
+  padding: 0 20px;
+}
+
+.carousel-header h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+.carousel-description {
+  font-size: clamp(0.75rem, 1vw, 0.9rem);
+  font-weight: 300;
+  color: #ccc;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Contêiner principal do carrossel (setas + itens) */
+.carousel-main-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Estilização do contêiner de itens do carrossel */
+.carousel {
+  display: flex;
+  overflow-x: scroll; /* Ativa a rolagem horizontal */
+  padding: 20px 0;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; /* Melhora a rolagem em dispositivos iOS */
+  
+  /* Configuração do scroll-snap para centralizar itens */
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 20%; /* Para centralizar o item mais à esquerda */
+  scroll-padding-right: 20%; /* Para centralizar o item mais à direita */
+}
+
+/* Esconde a barra de rolagem em navegadores Webkit (Chrome, Safari) */
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+/* Esconde a barra de rolagem no Firefox */
+.carousel {
+  scrollbar-width: none;
+}
+
+.carousel-item {
+  flex-shrink: 0; /* Evita que os itens encolham */
+  width: 350px;
+  height: 200px ;
+  margin: 0 15px; /* Espaço entre os itens */
+  cursor: pointer;
+  background-color: #2c2c2c;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  /* Configura o snap para cada item */
+  scroll-snap-align: center;
+  
+  /* Adiciona um efeito de escala e sombra no hover */
+  transform: scale(0.9);
+  opacity: 0.7;
+}
+
+.carousel-item:hover {
+  transform: scale(0.95);
+  box-shadow: 0 8px 25px rgb(0, 187, 255, 0.5);
+  opacity: 0.8;
+}
+
+/* Estilo para o item ativo no centro */
+.carousel-item.active {
+  transform: scale(1);
+  box-shadow: 0 8px 2px rgb(0, 187, 255, 0.5);
+  opacity: 1;
+}
+
+.carousel-item-image {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.carousel-item-details {
+  padding: 15px;
+}
+
+.carousel-item-details h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #00bbff;
+  margin: 0;
+}
+
+/* Setas de navegação */
+.carousel-nav-arrow {
+  background-color: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  
+  /* Remove o outline padrão */
+  outline: none;
+}
+
+.carousel-nav-arrow:hover:not(:disabled) {
+  background-color: rgba(0, 255, 255, 0.5);
+}
+
+.carousel-nav-arrow.left {
+  left: 20px;
+}
+
+.carousel-nav-arrow.right {
+  right: 20px;
+}
+
+.carousel-nav-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Indicadores de navegação (dots) */
+.carousel-indicators {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.indicator-dot {
+  width: 12px;
+  height: 12px;
+  background-color: #444;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.indicator-dot:hover {
+  background-color: #888;
+}
+
+.indicator-dot.active {
+  background-color: #00ffff;
+  transform: scale(1.2);
+}
+
+/* ====================================
+   RESPONSIVIDADE (MEDIA QUERIES)
+   ==================================== */
+
+/* Para telas menores que 992px */
+@media (max-width: 992px) {
+  .carousel-section {
+    padding: 60px 0;
+  }
+  
+  .carousel-header h2 {
+    font-size: 2rem;
+  }
+  
+  .carousel-description {
+    font-size: 0.75rem;
+    max-width: 90%;
+  }
+}
+
+/* Para telas menores que 768px (tablets pequenos e celulares) */
+@media (max-width: 768px) {
+  .carousel-main-container {
+    padding: 0 10px;
+  }
+
+  /* Oculta as setas em telas muito pequenas para dar mais espaço aos itens */
+  .carousel-nav-arrow {
+    display: none;
+  }
+  
+  .carousel {
+    scroll-padding-left: 10%;
+    scroll-padding-right: 10%;
+    padding: 10px 0;
+  }
+  
+  .carousel-item {
+    width: 280px;
+    margin: 0 10px;
+  }
+}
+
+/* Para telas menores que 576px (celulares) */
+@media (max-width: 576px) {
+  .carousel-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .carousel-item {
+    width: 250px;
+    height: auto;
+  }
+}

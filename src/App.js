@@ -1,23 +1,23 @@
-import logo from './logo.svg';
+import React from 'react';
+import HeroSection from './components/HeroSection';
+import BenefitsSection from './components/BenefitsSection';
+import CallToAction from './components/CallToAction';
+import CarouselSection from './components/CarouselSection';
+import PackBeneficio from './components/PackBeneficio';
+import Chamada from './components/chamada';
+import Rodape from './components/Rodape';
 import './App.css';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <HeroSection />
+      <BenefitsSection />
+      <CallToAction />
+      <CarouselSection />
+      <PackBeneficio />
+      <Chamada />
+      <Rodape />
     </div>
   );
 }

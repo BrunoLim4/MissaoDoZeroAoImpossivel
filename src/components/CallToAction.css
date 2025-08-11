@@ -1,0 +1,197 @@
+/* Importa a fonte Montserrat para consistência */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+
+/* ====================================
+   ESTILO PADRÃO (DESKTOP)
+   ==================================== */
+
+.cta {
+  /* Fundo escuro com gradiente animado */
+  background-size: 100% 100%;
+  animation: gradientAnimation 10s ease infinite;
+  border-radius: 40px;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Animação do gradiente de fundo */
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.cta-box {
+  background-color: rgba(0, 21, 255, 0.25); /* Fundo semi-transparente */
+  backdrop-filter: blur(10px); /* Efeito de vidro embaçado */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Borda sutil para o efeito de vidro */
+  border-radius: 20px;
+  padding: 50px;
+  max-width: 1000px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.6);
+  transition: all 0.4s ease;
+}
+
+.cta-box:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+.cta-img {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cta-image {
+  margin-left: 20px;
+  max-width: 300px;
+  height: auto;
+  border: #e0e0e0 3px solid;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.4s ease;
+}
+
+.cta-box:hover .cta-image {
+  transform: rotate(5deg) scale(1.05); /* Animação de rotação e escala no hover */
+}
+
+.cta-text {
+  text-align: left;
+  color: #e0e0e0;
+}
+
+.cta-text h3 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  margin: 0 0 15px;
+  line-height: 1.2;
+  
+  /* Gradiente e brilho no texto */
+  background: linear-gradient(90deg, #00aaff, #3956ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.cta-text p {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  line-height: 1.6;
+  margin: 0 0 40px;
+}
+
+/* Botão com efeito de brilho */
+.cta-btn {
+  display: inline-block;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 18px 40px;
+  border-radius: 8px;
+  cursor: pointer;
+  
+  /* Gradiente de fundo do botão */
+  background: linear-gradient(45deg, #00aaff, #001aff);
+  color: #fff;
+  border: none;
+  position: relative;
+  overflow: hidden; /* Importante para a animação do brilho */
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: skewX(-30deg);
+  transition: all 0.6s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 255, 255, 0.4), 0 0 40px rgba(255, 0, 255, 0.4);
+}
+
+.cta-btn:hover::before {
+  left: 100%;
+}
+
+/* ====================================
+   RESPONSIVIDADE (MEDIA QUERIES)
+   ==================================== */
+
+/* Para telas menores que 992px */
+@media (max-width: 992px) {
+.cta {
+  width: 95%;
+  padding: 80px 20px;
+  margin: 0 auto; /* Centraliza horizontalmente */
+}
+
+  .cta-box {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+    padding: 40px 30px;
+  }
+  
+  .cta-text {
+    text-align: center;
+  }
+
+  .cta-image {
+    max-width: 250px;
+  }
+
+  .cta-text h3 {
+    font-size: 2rem;
+  }
+}
+
+/* Para telas menores que 576px */
+@media (max-width: 576px) {
+  .cta {
+    padding: 60px 15px;
+  }
+  
+  .cta-box {
+    padding: 30px 20px;
+    gap: 20px;
+  }
+  
+  .cta-image {
+    max-width: 180px;
+  }
+  
+  .cta-text h3 {
+    font-size: 1.6rem;
+  }
+  
+  .cta-text p {
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+  }
+  
+  .cta-btn {
+    font-size: 1rem;
+    padding: 15px 30px;
+  }
+}

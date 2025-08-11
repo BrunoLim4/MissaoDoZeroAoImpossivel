@@ -1,0 +1,57 @@
+/* ---- Footer.css ---- */
+
+.footer-container {
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0e0e0e;  
+  box-shadow: 0 0 10px #ffffff40;
+  width: 100%;
+  margin-top: 50px;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  gap: 30px; /* Espaçamento entre os ícones */
+  padding: 0 20px;
+}
+
+.divider-wrapper {
+  display: flex;
+  align-items: center;
+  height: 60px; /* Altura do divisor */
+}
+
+.divider {
+  width: 2px;
+  height: 100%;
+  background-image: linear-gradient(to top, #1a1a1a 0%, #00bfff 50%, #1a1a1a 100%);
+  /* O linear-gradient cria o efeito de "desvanecer" do divisor */
+  box-shadow: 0 0 3px #00bfff; /* Efeito de brilho */
+}
+
+.social-icons-wrapper {
+  display: flex;
+  flex-direction: column; /* Empilha os ícones verticalmente */
+  gap: 15px; /* Espaçamento entre os ícones sociais */
+}
+
+/* Opcional: Efeito de hover nos ícones */
+.news-icon,
+.social-icons-wrapper svg {
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.news-icon:hover,
+.social-icons-wrapper svg:hover {
+  transform: scale(1.1);
+}
+
+.rodape-image {
+  width: 80px; /* Ajuste o tamanho da imagem conforme necessário */
+  height: auto; /* Mantém a proporção da imagem */
+  border-radius: 8px; /* Bordas arredondadas para a imagem */
+}

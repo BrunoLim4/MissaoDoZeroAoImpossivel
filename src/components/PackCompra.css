@@ -1,0 +1,139 @@
+/* ---- PackCompra.css ---- */
+
+.container {
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: row; 
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 100px;
+  flex-wrap: wrap; 
+}
+
+.cardsContainer {
+  position: relative;
+  width: 350px;
+  height: 450px;
+  min-width: 300px;
+}
+
+/* NOVO: Estilos para a imagem dentro do card */
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Garante que a imagem preencha o card sem distorcer */
+  border-radius: 8px; /* Arredonda as bordas da imagem para combinar com o card */
+  box-shadow: 0 0 20px rgba(0, 207, 255, 0.4); /* Mantém o brilho azul na imagem */
+}
+
+.cardMiddle .card-image {
+  box-shadow: 0 0 40px rgba(0, 207, 255, 0.8);
+}
+
+.cardFront .card-image {
+  box-shadow: 0 0 60px rgba(0, 207, 255, 1);
+}
+
+/* Estilos específicos para cada card, usando transform relativo */
+.cardBack {
+  transform: translate(-15%, -15%) rotate(-15deg);
+  z-index: 1;
+}
+
+.cardMiddle {
+  transform: translate(0, 0) rotate(-7deg);
+  z-index: 2;
+}
+
+.cardFront {
+  transform: translate(15%, 15%) rotate(8deg);
+  z-index: 3;
+}
+
+.callToActionContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  flex-grow: 1;
+  min-width: 300px;
+}
+
+.callToActionText {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  line-height: 1.3em;
+}
+
+.buyButton {
+  background-color: #00bfff;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 15px 30px;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 191, 255, 0.4);
+  font-weight: bold;
+}
+
+.buyButton:hover {
+  background-color: #009acd;
+  box-shadow: 0 6px 15px rgba(0, 191, 255, 0.6);
+}
+
+/* ---- Responsividade ---- */
+
+@media (max-width: 1024px) {
+  .container {
+    gap: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px 20px;
+  }
+  
+  .cardsContainer {
+    width: 70vw;
+    height: 90vw;
+    min-width: unset;
+  }
+
+  .cardBack {
+    transform: translate(-10%, -10%) rotate(-15deg);
+  }
+
+  .cardFront {
+    transform: translate(10%, 10%) rotate(8deg);
+  }
+
+  .callToActionContainer {
+    align-items: center;
+    text-align: center;
+    min-width: unset;
+  }
+
+  .callToActionText {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cardsContainer {
+    width: 80vw;
+    height: 100vw;
+  }
+
+  .callToActionText {
+    font-size: 1.5rem;
+  }
+}

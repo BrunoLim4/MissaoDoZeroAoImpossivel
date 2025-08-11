@@ -1,0 +1,177 @@
+/* ---- PackBeneficios.css ---- */
+
+.pack-section {
+  color: #fff;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  position: relative; /* Opcional, mas útil para o layout */
+  margin-top: 80px;
+}
+
+.pack-title {
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  margin-bottom: 40px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* O contêiner principal para a caixa de conteúdo */
+.pack-wrapper {
+  display: flex;
+  justify-content: flex-end; /* Alinha o conteúdo à direita */
+  align-items: center;
+  gap: 80px;
+  background: radial-gradient(ellipse at center, rgba(26, 26, 26, 0.5) 0%, rgba(14, 14, 14, 0.8) 100%);
+  border-radius: 30px;
+  box-shadow: 0 0 40px rgba(0, 191, 255, 0.25);
+  padding: 50px;
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative; /* FUNDAMENTAL: Ponto de referência para a imagem */
+  overflow: visible; /* IMPORTANTE: Garante que o conteúdo que extrapola não seja cortado */
+  z-index: 1; /* Garante que o pack-wrapper e a imagem fiquem na frente de outros elementos, se houver */
+}
+
+/* Pseudo-elemento para a borda neon */
+.pack-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #00cfff, #00bfff, #009acd);
+  padding: 2px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* O contêiner da imagem agora será posicionado de forma absoluta */
+.pack-image {
+  position: absolute; /* FUNDAMENTAL: Tira a imagem do fluxo normal */
+  left: -170px; /* Distância do lado esquerdo do pack-wrapper */
+  top: 50px; /* Centraliza verticalmente
+  transform: translateY(-50%); /* Move a imagem 50% da própria altura para cima */
+  width: 100%;
+  max-width: 350px; /* Largura da imagem */
+  z-index: 2; /* Garante que a imagem fique em cima do card */
+}
+
+.pack-image img {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+
+/* Contêiner dos benefícios */
+.pack-benefits {
+  flex: 1;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 180px; /* ADICIONADO: Espaço para a imagem */
+  z-index: 3; /* Garante que os benefícios fiquem acima da imagem, se houver sobreposição */
+}
+
+.pack-benefits ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px 0;
+}
+
+.pack-benefits li {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  color: #ccc;
+  text-align: left;
+}
+
+.check-icon {
+  color: #4CAF50; /* Cor verde para o ícone */
+  margin-right: -4px;
+}
+
+.buy-button {
+  margin-top: auto;
+  background-color: #00bfff;
+  color: white;
+  border: none;
+  padding: 16px 50px;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  border-radius: 30px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 191, 255, 0.25), 0 4px 15px rgba(0, 191, 255, 0.25);
+  transition: all 0.3s ease;
+  align-self: flex-start;
+}
+
+.buy-button:hover {
+  background-color: #009acd;
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(0, 191, 255, 0.6), 0 6px 20px rgba(0, 191, 255, 0.6);
+}
+
+.pack-footer {
+  margin-top: 30px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: clamp(0.8rem, 1.8vw, 1rem);
+  color: #aaa;
+}
+
+.secure-text {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.fine-print {
+  font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+  line-height: 1.6;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .pack-wrapper {
+    width: 85%;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+  }
+  
+  .pack-image {
+    position: static; /* Volta para o fluxo normal */
+    transform: none; /* Remove a transformação */
+    margin: 0 auto; /* Centraliza a imagem */
+  }
+
+  .pack-benefits {
+    margin-left: 0; /* Remove a margem para a imagem */
+  }
+  
+  .pack-benefits ul {
+    margin-bottom: 30px;
+  }
+  
+  .buy-button {
+    align-self: center;
+  }
+  
+  .pack-image {
+    max-width: 300px;
+  }
+  
+  .pack-benefits li {
+    align-items: center;
+  }
+}
